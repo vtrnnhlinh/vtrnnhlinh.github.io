@@ -1,3 +1,5 @@
+@use "sass:string";
+
 
 .#{$fa-css-prefix}.#{$fa-css-prefix}-glass { #{$fa-icon-property}: string.unquote("\"#{ $fa-var-martini-glass-empty }\""); }
 .#{$fa-css-prefix}.#{$fa-css-prefix}-envelope-o {
