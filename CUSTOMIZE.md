@@ -51,7 +51,6 @@ Here we will give you some tips on how to customize the website. One important t
   - [Scheduled Posts](#scheduled-posts)
     - [Name Format](#name-format)
     - [Important Notes](#important-notes)
-  - [Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates](#setting-up-a-personal-access-token-pat-for-google-scholar-citation-updates)
     - [Why is a PAT required?](#why-is-a-pat-required)
     - [How to set up the PAT](#how-to-set-up-the-pat)
 
@@ -234,7 +233,6 @@ Understanding al-folio's technology stack will help you better customize and ext
   - `classifier-reborn`: Used for categorizing and finding related blog posts
   - Other utilities: `jekyll-link-attributes`, `jekyll-responsive-magick`, and `jekyll-get-json`
 
-- **Python**: Used for utility scripts like citation updates via Google Scholar (located in `bin/`)
 
 ### Build and Deployment
 
@@ -245,7 +243,6 @@ Understanding al-folio's technology stack will help you better customize and ext
   - **Code formatting**: Ensures code follows the Prettier code style
   - **Accessibility testing**: Checks for accessibility issues using Axe
   - **Lighthouse**: Measures site performance and best practices
-  - **Citation updates**: Automatically fetches citation counts from Google Scholar
 
 - **GitHub Pages**: Free hosting for your static website built by Jekyll
 - **Docker**: Optional containerization for local development (provides a consistent environment across different machines)
@@ -570,23 +567,7 @@ To remove the repositories, you can:
 
 For `.md` files in [\pages](_pages/) directory, if you do not want to completely edit or delete them but save for later use, you can temporarily disable these variables. But be aware that Jekyll only recognizes front matter when it appears as uncommented. The layout, permalink, and other front-matter behavior are disabled for that file.
 
-For example, books.md do:
 
-```md
-<!-- ---
-layout: book-shelf
-title: bookshelf
-permalink: /books/
-nav: true
-collection: books
---- -->
-
-> What an astonishing thing a book is. It's a flat object made from a tree with flexible parts on which are imprinted lots of funny dark squiggles. But one glance at it and you're inside the mind of another person, maybe somebody dead for thousands of years. Across the millennia, an author is speaking clearly and silently inside your head, directly to you. Writing is perhaps the greatest of human inventions, binding together people who never knew each other, citizens of distant epochs. Books break the shackles of time. A book is proof that humans are capable of working magic.
->
-> -- Carl Sagan, Cosmos, Part 11: The Persistence of Memory (1980)
-
-## Books that I am reading, have read, or will read
-```
 
 ## Adding Token for Lighthouse Badger
 
@@ -632,47 +613,3 @@ In this folder you need to store your file in the same format as you would in `_
   - `2025-08-27-file2.md` will be posted exactly on 27-August-2025
   - `File3.md` will not be posted at all
   - `2026-02-31-file4.md` is supposed to be posted on 31-February-2026, but there is no 31st in February hence this file will never be posted either
-
-## Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates
-
-> [!TIP]
-> After setting up al-folio you may want to run `python3 bin/update_citations.py` to fill the `_data/citations.yml` file with your Google Scholar citation counts.
-
-This project includes an automated workflow to update the citation counts for your publications using Google Scholar.
-The workflow commits changes to `_data/citations.yml` directly to the `main` branch.
-By default, the `GITHUB_TOKEN` will be used to commit the changes.
-However, this token does not have permission to trigger subsequent workflows, such as the site rebuild workflow.
-In order to deploy the changes from `main`, you can manually trigger the `deploy` workflow.
-
-> [!TIP]
-> To ensure that these commits can trigger further GitHub Actions workflows (such as site rebuilds), you can use a Personal Access Token (PAT) instead of the default GitHub Actions token.
-> If you have set up a PAT, citation updates will trigger further workflows (such as site rebuilds) after committing changes. In order to run the action with a PAT, you need to uncomment the following lines from the workflow file (`update-citations.yml`):
->
-> ```yaml
-> with:
->   token: ${{ secrets.PAT }}
-> ```
-
-### Why is a PAT required?
-
-GitHub restricts the default `GITHUB_TOKEN` from triggering other workflows when a commit is made from within a workflow. Using a PAT overcomes this limitation and allows for full automation.
-
-### How to set up the PAT
-
-1. **Create a Personal Access Token**
-
-   - Go to [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens).
-   - Click "Generate new token" (classic or fine-grained).
-   - Grant at least the following permissions:
-     - `repo` (for classic tokens if repo is private), `public_repo` (for classic tokens if repo is public) or `contents: read/write` (for fine-grained tokens)
-   - Save the token somewhere safe.
-
-2. **Add the PAT as a repository secret**
-
-   - Go to your repository on GitHub.
-   - Navigate to `Settings` > `Secrets and variables` > `Actions` > `New repository secret`.
-   - Name the secret `PAT` (must match the name used in the workflow).
-   - Paste your PAT and save.
-
-3. **Workflow usage**
-   The workflow `.github/workflows/update-citations.yml` uses this PAT to commit updates to `_data/citations.yml`.
