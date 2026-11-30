@@ -529,60 +529,36 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
 }
 
 
-// Keep the three-state theme control visible in every preference mode.
-// The older theme stylesheet mixes display rules with icon-specific padding;
-// centralize visibility here so light/dark overrides cannot accidentally
-// leave the button's hit area empty.
-#light-toggle {
+
+
+// Theme toggle uses a single Tabler glyph, switched by theme.js.
+.navbar.navbar-light .navbar-nav .toggle-container #light-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 2.25rem;
   min-height: 2.25rem;
-  color: var(--global-text-color);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-theme-color) !important;
   cursor: pointer;
 
-  i {
-    display: none !important;
-    padding: 0 !important;
-    font-size: 1.25rem;
+  #light-toggle-icon,
+  #light-toggle-icon::before {
+    color: var(--global-theme-color) !important;
+    -webkit-text-fill-color: currentColor;
+    font-size: 1.15rem;
     line-height: 1;
   }
 
   &:hover,
   &:focus-visible {
-    color: var(--global-hover-color);
-  }
-}
-
-html[data-theme-setting="system"] #light-toggle-system,
-html:not([data-theme-setting]) #light-toggle-system {
-  display: inline-block !important;
-}
-
-html[data-theme-setting="dark"] #light-toggle-dark {
-  display: inline-block !important;
-}
-
-html[data-theme-setting="light"] #light-toggle-light {
-  display: inline-block !important;
-}
-
-
-// Theme toggle sits in the navbar, whose Bootstrap link rules can override
-// inherited button colors. Give the icon an explicit theme-aware foreground.
-#light-toggle {
-  color: var(--global-theme-color) !important;
-  -webkit-text-fill-color: currentColor;
-
-  i,
-  i::before {
-    color: inherit !important;
-    -webkit-text-fill-color: currentColor;
-  }
-
-  &:hover,
-  &:focus-visible {
     color: var(--global-hover-color) !important;
+
+    #light-toggle-icon,
+    #light-toggle-icon::before {
+      color: var(--global-hover-color) !important;
+    }
   }
 }
