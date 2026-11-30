@@ -567,3 +567,22 @@ html[data-theme-setting="dark"] #light-toggle-dark {
 html[data-theme-setting="light"] #light-toggle-light {
   display: inline-block !important;
 }
+
+
+// Theme toggle sits in the navbar, whose Bootstrap link rules can override
+// inherited button colors. Give the icon an explicit theme-aware foreground.
+#light-toggle {
+  color: var(--global-theme-color) !important;
+  -webkit-text-fill-color: currentColor;
+
+  i,
+  i::before {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-hover-color) !important;
+  }
+}
