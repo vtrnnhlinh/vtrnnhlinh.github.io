@@ -423,3 +423,71 @@ body {
   color: var(--global-hover-color);
 }
 
+
+
+// CV cards contain Bootstrap tables and list groups. Bootstrap's table
+// variables otherwise retain its default near-black body color in dark mode.
+.cv {
+  .card {
+    color: var(--global-text-color);
+  }
+
+  .card,
+  .card-body {
+    p,
+    li,
+    span,
+    div,
+    strong,
+    b,
+    em {
+      color: inherit;
+    }
+  }
+
+  .table,
+  .table-cv,
+  .table-cv-map {
+    --bs-table-color: var(--global-text-color);
+    --bs-table-bg: transparent;
+    --bs-table-striped-color: var(--global-text-color);
+    --bs-table-active-color: var(--global-text-color);
+    --bs-table-hover-color: var(--global-text-color);
+    color: var(--global-text-color) !important;
+    background-color: transparent !important;
+
+    > :not(caption) > * > * {
+      color: var(--global-text-color) !important;
+      background-color: transparent !important;
+      border-color: var(--global-divider-color);
+      box-shadow: none;
+    }
+
+    td,
+    th,
+    b,
+    strong,
+    .text {
+      color: var(--global-text-color) !important;
+    }
+  }
+
+  .list-group-item {
+    color: var(--global-text-color) !important;
+    background-color: transparent;
+    border-color: var(--global-divider-color);
+  }
+
+  .card-title {
+    color: var(--global-h2-color);
+  }
+
+  a {
+    color: var(--global-theme-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-hover-color);
+    }
+  }
+}
