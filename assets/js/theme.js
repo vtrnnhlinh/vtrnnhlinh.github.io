@@ -12,11 +12,31 @@ let toggleThemeSetting = () => {
   }
 };
 
+// Keep one theme icon and update its glyph from the selected preference.
+let updateThemeToggleIcon = (themeSetting) => {
+  const icon = document.getElementById("light-toggle-icon");
+  const button = document.getElementById("light-toggle");
+  if (!icon || !button) return;
+
+  const icons = {
+    system: ["ti-sun-moon", "Use system theme"],
+    light: ["ti-sun-filled", "Use light theme"],
+    dark: ["ti-moon-filled", "Use dark theme"],
+  };
+  const [iconClass, label] = icons[themeSetting] || icons.system;
+
+  icon.classList.remove("ti-sun-moon", "ti-sun-filled", "ti-moon-filled");
+  icon.classList.add(iconClass);
+  button.title = label;
+  button.setAttribute("aria-label", label);
+};
+
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
   localStorage.setItem("theme", themeSetting);
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
+  updateThemeToggleIcon(themeSetting);
 
   applyTheme();
 };
@@ -290,7 +310,9 @@ let initTheme = () => {
   // Add event listener to the theme toggle button.
   document.addEventListener("DOMContentLoaded", function () {
     const mode_toggle = document.getElementById("light-toggle");
+    updateThemeToggleIcon(determineThemeSetting());
 
+    if (!mode_toggle) return;
     mode_toggle.addEventListener("click", function () {
       toggleThemeSetting();
     });
