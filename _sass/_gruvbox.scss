@@ -544,12 +544,24 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
   color: var(--global-theme-color) !important;
   cursor: pointer;
 
-  #light-toggle-icon,
-  #light-toggle-icon::before {
+  #light-toggle-icon {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-family: "tabler-icons" !important;
+    font-style: normal;
     color: var(--global-theme-color) !important;
     -webkit-text-fill-color: currentColor;
     font-size: 1.15rem;
-    line-height: 1;
+    line-height: 1.25rem;
+
+    &::before {
+      display: inline-block !important;
+      color: var(--global-theme-color) !important;
+      -webkit-text-fill-color: currentColor;
+    }
   }
 
   &:hover,
@@ -559,6 +571,7 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
     #light-toggle-icon,
     #light-toggle-icon::before {
       color: var(--global-hover-color) !important;
+      -webkit-text-fill-color: var(--global-hover-color);
     }
   }
 }
