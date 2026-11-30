@@ -127,6 +127,11 @@ let addMermaidZoom = (records, observer) => {
 };
 
 let setMermaidTheme = (theme) => {
+  if (typeof window.renderMermaidTheme === "function") {
+    window.renderMermaidTheme(theme);
+    return;
+  }
+
   if (theme == "light") {
     // light theme name in mermaid is 'default'
     // https://mermaid.js.org/config/theming.html#available-themes
