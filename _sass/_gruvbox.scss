@@ -341,3 +341,85 @@ body {
   h5 { color: var(--global-h5-color); }
   h6 { color: var(--global-h6-color); }
 }
+
+
+// Theme-safe news tables: Bootstrap's default table foreground can ignore our
+// palette tokens, making dates nearly invisible in dark mode.
+.news .table {
+  --bs-table-color: var(--global-text-color);
+  --bs-table-bg: transparent;
+  color: var(--global-text-color);
+  background-color: transparent;
+
+  th,
+  td {
+    color: var(--global-text-color) !important;
+    background-color: transparent !important;
+    border-color: var(--global-divider-color);
+  }
+
+  .news-title {
+    color: var(--global-theme-color);
+    border-bottom-color: var(--global-theme-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-hover-color);
+      border-bottom-color: var(--global-hover-color);
+    }
+  }
+}
+
+// Pagination should look like part of the Gruvbox interface, not default
+// white Bootstrap buttons pasted onto a dark page.
+.pagination {
+  gap: 2px;
+
+  .page-item {
+    .page-link {
+      color: var(--global-text-color);
+      background-color: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      transition:
+        color 160ms ease,
+        background-color 160ms ease,
+        border-color 160ms ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-hover-text-color);
+        background-color: var(--global-hover-color);
+        border-color: var(--global-hover-color);
+      }
+    }
+
+    &.active .page-link,
+    &.active .page-link:hover {
+      color: var(--global-hover-text-color) !important;
+      background-color: var(--global-hover-color) !important;
+      border-color: var(--global-hover-color) !important;
+    }
+
+    &.disabled .page-link {
+      color: var(--global-text-color-light);
+      background-color: var(--global-code-bg-color);
+      border-color: var(--global-divider-color);
+      opacity: 0.72;
+    }
+  }
+}
+
+// The project footer now reads as a shell command; keep long names tidy.
+.projects .project-card__open {
+  max-width: 48%;
+  overflow-wrap: anywhere;
+  text-align: right;
+  white-space: normal;
+  font-size: 0.7rem;
+}
+
+.projects .project-card:hover .project-card__open,
+.projects .project-card:focus-within .project-card__open {
+  color: var(--global-hover-color);
+}
+
