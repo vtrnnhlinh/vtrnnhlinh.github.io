@@ -200,7 +200,6 @@ plugins:
   - jekyll-archives-v2
   - jekyll-email-protect
   - jekyll-feed
-  - jekyll-get-json
   - jekyll-imagemagick
   - jekyll-link-attributes
   - jekyll-minifier
@@ -616,7 +615,6 @@ third_party_libraries:
 
 # -----------------------------------------------------------------------------
 # Get external JSON data
-# -----------------------------------------------------------------------------
 
 jekyll_get_json:
   - data: resume
