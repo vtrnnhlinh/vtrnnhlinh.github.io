@@ -7,7 +7,7 @@ group :jekyll_plugins do
     gem 'jekyll-archives-v2'
     gem 'jekyll-email-protect'
     gem 'jekyll-feed'
-    gem 'jekyll-responsive-magick', '~> 1.3'
+    gem 'jekyll-imagemagick'
     gem 'jekyll-link-attributes'
     gem 'jekyll-minifier'
     gem 'jekyll-paginate-v2'
