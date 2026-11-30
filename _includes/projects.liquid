@@ -36,11 +36,9 @@
                 <span id="{{ project.github_stars }}-stars"></span>
               </span>
             {% endif %}
-          {% else %}
-            <span class="project-card__private">local project</span>
           {% endif %}
         </div>
-        <span class="project-card__open" aria-hidden="true"><span class="project-card__open-prefix">&gt; &gt;</span> ./open-project</span>
+        <span class="project-card__open" aria-hidden="true">cd {{ project.title | slugify }}</span>
       </div>
     </div>
   </article>
