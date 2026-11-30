@@ -1,8 +1,7 @@
 ---
 layout: page
 title: graphrag-mini-pipeline
-description: an implementation of GraphRAG
-img: assets/img/pj_bgsv_graphrag-mini-pipeline.png
+description: an implementation of GraphRAG in AUTOSAR architecture, applied in real project prototype
 importance: 1
 category: researcher
 toc:
