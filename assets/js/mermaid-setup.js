@@ -1,56 +1,71 @@
-let mermaidTheme = determineComputedTheme();
-
 const renderMermaidDiagrams = async () => {
-  const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
+  // Rouge puts "language-mermaid" on the outer highlighter wrapper, not
+  // necessarily on the nested <code> element. Match both generated shapes.
+  document.querySelectorAll(".language-mermaid").forEach((wrapper) => {
+    if (wrapper.dataset.mermaidProcessed === "true") return;
 
-  codeBlocks.forEach((code) => {
-    const source = code.textContent;
-    const sourceBlock = code.parentElement;
+    const code = wrapper.matches("code")
+      ? wrapper
+      : wrapper.querySelector("pre > code, code");
 
-    // Keep the original highlighted source in the DOM so theme changes can
-    // re-render the diagram without trying to recover text from generated SVG.
-    sourceBlock.classList.add("unloaded");
+    if (!code) return;
 
+    const sourceBlock = wrapper.matches("pre") ? wrapper : wrapper;
     const diagram = document.createElement("pre");
-    diagram.classList.add("mermaid");
-    diagram.textContent = source;
+    diagram.className = "mermaid";
+    diagram.dataset.source = code.textContent;
+    diagram.textContent = code.textContent;
+
+    sourceBlock.classList.add("unloaded");
+    sourceBlock.dataset.mermaidProcessed = "true";
     sourceBlock.after(diagram);
   });
 
   const diagrams = document.querySelectorAll("pre.mermaid");
-  if (!diagrams.length) return;
+  if (!diagrams.length || typeof mermaid === "undefined") return;
 
-  const theme = mermaidTheme === "dark" ? "dark" : "default";
+  await window.renderMermaidTheme(determineComputedTheme());
+};
+
+const addMermaidZoom = () => {
+  if (typeof d3 === "undefined") return;
+
+  d3.selectAll("pre.mermaid svg").each(function () {
+    const svg = d3.select(this);
+
+    if (svg.select("g.mermaid-zoom-layer").empty()) {
+      const contents = svg.html();
+      svg.html('<g class="mermaid-zoom-layer">' + contents + "</g>");
+    }
+
+    const inner = svg.select("g.mermaid-zoom-layer");
+    const zoom = d3.zoom().on("zoom", (event) => {
+      inner.attr("transform", event.transform);
+    });
+
+    svg.call(zoom);
+  });
+};
+
+// Shared with theme.js so changing light/dark mode re-renders from the
+// preserved Mermaid source instead of trying to parse generated SVG markup.
+window.renderMermaidTheme = async (theme) => {
+  const diagrams = document.querySelectorAll("pre.mermaid");
+  if (!diagrams.length || typeof mermaid === "undefined") return;
 
   mermaid.initialize({
     startOnLoad: false,
-    theme,
+    theme: theme === "dark" ? "dark" : "default",
     securityLevel: "strict",
   });
 
-  // Mermaid 10 does not reliably render newly-created nodes from initialize()
-  // alone. Explicitly run the parser after the source blocks are in the DOM.
+  diagrams.forEach((diagram) => {
+    diagram.removeAttribute("data-processed");
+    diagram.textContent = diagram.dataset.source || diagram.textContent;
+  });
+
   await mermaid.run({ nodes: diagrams });
-
-  // Add zoom only after Mermaid has produced SVG elements.
-  if (typeof d3 !== "undefined") {
-    d3.selectAll("pre.mermaid svg").each(function () {
-      const svg = d3.select(this);
-
-      // Avoid wrapping the SVG contents more than once.
-      if (svg.select("g.mermaid-zoom-layer").empty()) {
-        const contents = svg.html();
-        svg.html('<g class="mermaid-zoom-layer">' + contents + "</g>");
-      }
-
-      const inner = svg.select("g.mermaid-zoom-layer");
-      const zoom = d3.zoom().on("zoom", (event) => {
-        inner.attr("transform", event.transform);
-      });
-
-      svg.call(zoom);
-    });
-  }
+  addMermaidZoom();
 };
 
 if (document.readyState === "loading") {
