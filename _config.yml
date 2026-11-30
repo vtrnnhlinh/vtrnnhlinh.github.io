@@ -88,7 +88,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 blog_name: log.md # blog_name will be displayed in your blog page
 blog_description: a collection of her ideas and thoughts
 permalink: /blog/:year/:title/
-lsi: true # produce an index for related posts
+# Related posts are matched by shared tags in _includes/related_posts.liquid.
 
 # Pagination
 pagination:
