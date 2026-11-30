@@ -1,0 +1,203 @@
+/*******************************************************************************
+ * Gruvbox polish — terminal-inspired, editorial, and deliberately restrained.
+ ******************************************************************************/
+
+// Project cards: compact terminal panels rather than image-led portfolio tiles.
+.projects {
+  .project-card-column {
+    margin-bottom: 1.25rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--global-text-color);
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    box-shadow: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      border-color: var(--global-theme-color);
+      transform: translateY(-3px);
+    }
+
+    &__chrome {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      background: var(--global-code-bg-color);
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+
+    &__dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+
+      &--red { background: #cc241d; }
+      &--yellow { background: #d79921; }
+      &--green { background: #98971a; }
+    }
+
+    &__path {
+      margin-left: 6px;
+      overflow: hidden;
+      color: var(--global-text-color-light);
+      font-family: var(--global-mono-font, monospace);
+      font-size: 0.72rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.15rem 1.2rem 1rem;
+    }
+
+    &__prompt {
+      margin: 0 0 0.65rem;
+      color: var(--global-text-color-light);
+      font-family: var(--global-mono-font, monospace);
+      font-size: 0.75rem;
+
+      span { color: var(--global-tag-color); }
+    }
+
+    &__title {
+      margin: 0 0 0.65rem;
+      color: var(--global-text-color);
+      font-family: var(--global-mono-font, monospace);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.45;
+
+      &::before { content: none; }
+
+      a {
+        color: inherit;
+        border: 0;
+        text-decoration: none;
+
+        &::before {
+          content: "> ";
+          color: var(--global-theme-color);
+        }
+
+        &:hover {
+          color: var(--global-hover-color);
+          border: 0;
+        }
+      }
+    }
+
+    &__description {
+      flex: 1;
+      margin: 0 0 1.1rem;
+      color: var(--global-text-color-light);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--global-divider-color);
+      font-family: var(--global-mono-font, monospace);
+      font-size: 0.78rem;
+    }
+
+    &__repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--global-theme-color);
+      border: 0;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-hover-color);
+        border: 0;
+      }
+    }
+
+    &__stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--global-text-color-light);
+
+      .fa-star { color: #d79921; }
+    }
+  }
+}
+
+// Keep the original shell-like link language, but avoid animating unrelated properties.
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+  }
+}
+
+a,
+button,
+#light-toggle,
+#search-toggle {
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+// The theme script toggles .transition on the root while switching palettes.
+html.transition,
+html.transition *,
+html.transition *::before,
+html.transition *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 180ms !important;
+  transition-delay: 0ms !important;
+}
+
+::selection {
+  color: var(--global-hover-text-color);
+  background: var(--global-hover-color);
+}
+
+::highlight(search) {
+  color: var(--global-text-color);
+  background: var(--global-warning-block-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .projects .project-card:hover {
+    transform: none;
+  }
+}
