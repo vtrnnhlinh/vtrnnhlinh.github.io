@@ -491,3 +491,39 @@ body {
     }
   }
 }
+
+
+// Bootstrap table cells can carry their own foreground color, independent of
+// the CV card. Explicitly bind CV table content to the active theme tokens.
+.cv .card table.table.table-cv,
+.cv .card table.table.table-cv tbody,
+.cv .card table.table.table-cv tr,
+.cv .card table.table.table-cv td,
+.cv .card table.table.table-cv th,
+.cv .card table.table.table-cv td *,
+.cv .card table.table.table-cv th * {
+  color: var(--global-text-color) !important;
+}
+
+.cv .card table.table.table-cv,
+.cv .card table.table.table-cv tbody,
+.cv .card table.table.table-cv tr,
+.cv .card table.table.table-cv td,
+.cv .card table.table.table-cv th {
+  background-color: transparent !important;
+  border-color: var(--global-divider-color) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .cv .card table.table.table-cv td,
+html[data-theme="dark"] .cv .card table.table.table-cv th,
+html[data-theme="dark"] .cv .card table.table.table-cv td *,
+html[data-theme="dark"] .cv .card table.table.table-cv th * {
+  color: #ebdbb2 !important;
+}
+
+html[data-theme="dark"] .cv .card table.table.table-cv,
+html[data-theme="dark"] .cv .card table.table.table-cv td,
+html[data-theme="dark"] .cv .card table.table.table-cv th {
+  background-color: transparent !important;
+}
