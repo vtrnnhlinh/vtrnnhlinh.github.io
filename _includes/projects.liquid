@@ -1,35 +1,47 @@
 <div class="col project-card-column">
-  <article class="project-card h-100">
-    <div class="project-card__chrome" aria-hidden="true">
-      <span class="project-card__dot project-card__dot--red"></span>
-      <span class="project-card__dot project-card__dot--yellow"></span>
-      <span class="project-card__dot project-card__dot--green"></span>
-      <span class="project-card__path">./{{ project.title | slugify }}</span>
-    </div>
+  <article class="project-card">
+    <header class="project-card__chrome" aria-hidden="true">
+      <span class="project-card__controls">
+        <span class="project-card__dot project-card__dot--red"></span>
+        <span class="project-card__dot project-card__dot--yellow"></span>
+        <span class="project-card__dot project-card__dot--green"></span>
+      </span>
+      <span class="project-card__path">~/projects/{{ project.title | slugify }}</span>
+      <span class="project-card__status"><span></span> ready</span>
+    </header>
 
     <div class="project-card__body">
-      <p class="project-card__prompt"><span>~/projects</span> $ cat README.md</p>
+      <p class="project-card__prompt">
+        <span class="project-card__user">linh@workstation</span>:<span class="project-card__directory">~/projects</span>$ cat README.md
+      </p>
+
       <h3 class="project-card__title">
-        <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+        <a class="project-card__title-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
           {{ project.title }}
         </a>
       </h3>
+
       <p class="project-card__description">{{ project.description }}</p>
 
-      {% if project.github %}
-        <div class="project-card__footer">
-          <a class="project-card__repo" href="{{ project.github }}" aria-label="View {{ project.title }} source on GitHub">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            <span>source</span>
-          </a>
-          {% if project.github_stars %}
-            <span class="project-card__stars" data-toggle="tooltip" title="GitHub Stars">
-              <i class="fa-solid fa-star" aria-hidden="true"></i>
-              <span id="{{ project.github_stars }}-stars"></span>
-            </span>
+      <div class="project-card__footer">
+        <div class="project-card__links">
+          {% if project.github %}
+            <a class="project-card__repo" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.title }} source on GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>source</span>
+            </a>
+            {% if project.github_stars %}
+              <span class="project-card__stars" data-toggle="tooltip" title="GitHub Stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span id="{{ project.github_stars }}-stars"></span>
+              </span>
+            {% endif %}
+          {% else %}
+            <span class="project-card__private">local project</span>
           {% endif %}
         </div>
-      {% endif %}
+        <span class="project-card__open" aria-hidden="true"><span class="project-card__open-prefix">&gt; &gt;</span> ./open-project</span>
+      </div>
     </div>
   </article>
 </div>
