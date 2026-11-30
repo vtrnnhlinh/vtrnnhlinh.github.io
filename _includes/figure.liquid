@@ -30,14 +30,6 @@
         {% endif %}
       >
     {% endif %}
-          {% if include.sizes %}
-            sizes="{{ include.sizes }}"
-          {% else %}
-            sizes="95vw"
-          {% endif %}
-        >
-      {% endunless %}
-    {% endif %}
     <img
       src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ img_url | bust_file_cache }}{% else %}{{ img_url }}{% endif %}"
       {% if include.class %}
