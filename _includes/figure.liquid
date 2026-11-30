@@ -1,6 +1,7 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
 {% assign parts = include.path | split: '.' %}
 {% assign ext = parts.last %}
+{% assign img_path = include.path | prepend: '/' %}
+{% assign img_url = img_path | relative_url %}
 
 <figure
   {% if include.slot %}
@@ -8,20 +9,16 @@
   {% endif %}
 >
   <picture>
-    <!-- Auto scaling with imagemagick -->
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    {% if site.imagemagick.enabled %}
+    <!-- Generate WebP variants only for images actually used by this include. -->
+    {% if site.responsive %}
       {% unless include.avoid_scaling %}
         <source
           class="responsive-img-srcset"
           {% if ext == 'gif' or ext == 'jpeg' or ext == 'jpg' or ext == 'png' or ext == 'tiff' %}
-            srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w,{% endfor %}"
+            srcset="{{ img_path | srcset }}"
             type="image/webp"
           {% else %}
-            srcset="{{ include.path | relative_url }}"
+            srcset="{{ img_url }}"
           {% endif %}
           {% if include.sizes %}
             sizes="{{ include.sizes }}"
@@ -32,7 +29,7 @@
       {% endunless %}
     {% endif %}
     <img
-      src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
+      src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ img_url | bust_file_cache }}{% else %}{{ img_url }}{% endif %}"
       {% if include.class %}
         class="{{ include.class }}"
       {% endif %}

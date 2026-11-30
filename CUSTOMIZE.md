@@ -232,7 +232,7 @@ Understanding al-folio's technology stack will help you better customize and ext
   - `jemoji`: Converts emoji shortcodes to emoji images
   - `jekyll-minifier`: Minifies HTML, CSS, and JavaScript for better performance
   - `classifier-reborn`: Used for categorizing and finding related blog posts
-  - Other utilities: `jekyll-link-attributes`, `jekyll-imagemagick`, `jekyll-twitter-plugin`, `jekyll-get-json`, and more
+  - Other utilities: `jekyll-link-attributes`, `jekyll-responsive-magick`, and `jekyll-get-json`
 
 - **Python**: Used for utility scripts like citation updates via Google Scholar (located in `bin/`)
 
