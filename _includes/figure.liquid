@@ -1,6 +1,10 @@
 {% assign parts = include.path | split: '.' %}
 {% assign ext = parts.last %}
-{% assign img_path = include.path | prepend: '/' %}
+{% assign img_path = include.path %}
+{% assign img_first_char = img_path | slice: 0 %}
+{% unless img_first_char == '/' %}
+  {% assign img_path = img_path | prepend: '/' %}
+{% endunless %}
 {% assign img_url = img_path | relative_url %}
 
 <figure
