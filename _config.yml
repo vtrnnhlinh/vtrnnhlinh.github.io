@@ -200,7 +200,7 @@ plugins:
   - jekyll-archives-v2
   - jekyll-email-protect
   - jekyll-feed
-  - jekyll-imagemagick
+  - jekyll-responsive-magick
   - jekyll-link-attributes
   - jekyll-minifier
   - jekyll-paginate-v2
