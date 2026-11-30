@@ -3,16 +3,13 @@ name: Deploy Blog
 on:
   push:
     branches: ["master", "main"]
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -24,11 +21,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes imagemagick
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3' # Adjust if your Gemfile strictly requires a different version
-          bundler-cache: true # Automatically runs 'bundle install' and caches the gems
+          ruby-version: '3.3'
+          bundler-cache: true
 
       - name: Restore responsive image cache
         id: responsive-image-cache
