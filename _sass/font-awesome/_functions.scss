@@ -1,5 +1,3 @@
-@use "sass:math";
-@use "sass:string";
 
 
 @use "sass:string";
@@ -9,7 +7,7 @@
 
 // fa-content: convenience function used to set content property
 @function fa-content($fa-var) {
-  @return string.unquote("\"#{ $fa-var }\"");
+  @return unquote("\"#{ $fa-var }\"");
 }
 
 // fa-divide: Originally obtained from the Bootstrap https://github.com/twbs/bootstrap
@@ -42,8 +40,8 @@
   @if $dividend > 0 and $divisor > 0 {
     $sign: 1;
   }
-  $dividend: math.abs($dividend);
-  $divisor: math.abs($divisor);
+  $dividend: abs($dividend);
+  $divisor: abs($divisor);
   $quotient: 0;
   $remainder: $dividend;
   @if $dividend == 0 {
