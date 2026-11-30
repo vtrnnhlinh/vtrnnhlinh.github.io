@@ -15,14 +15,21 @@
   <picture>
     <!-- Generate WebP variants only for images actually used by this include. -->
     {% if site.imagemagick.enabled %}
-      {% unless include.avoid_scaling %}
-        <source
-          class="responsive-img-srcset"
-          {% if ext == 'gif' or ext == 'jpeg' or ext == 'jpg' or ext == 'png' or ext == 'tiff' %}
-            srcset="{{ img_path | prepend: '/assets/img/' | replace: '//', '/' | image_srcset }}"
-          {% else %}
-            srcset="{{ img_url }}"
-          {% endif %}
+      <source
+        class="responsive-img-srcset"
+        {% if ext == 'jpg' or ext == 'jpeg' or ext == 'png' or ext == 'tiff' %}
+          srcset="{% assign image_base = img_path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' %}{% for width in site.imagemagick.widths %}{{ image_base | relative_url }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+          type="image/webp"
+        {% else %}
+          srcset="{{ img_url }}"
+        {% endif %}
+        {% if include.sizes %}
+          sizes="{{ include.sizes }}"
+        {% else %}
+          sizes="95vw"
+        {% endif %}
+      >
+    {% endif %}
           {% if include.sizes %}
             sizes="{{ include.sizes }}"
           {% else %}
