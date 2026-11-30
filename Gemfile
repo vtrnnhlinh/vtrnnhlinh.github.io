@@ -7,7 +7,7 @@ group :jekyll_plugins do
     gem 'jekyll-archives-v2'
     gem 'jekyll-email-protect'
     gem 'jekyll-feed'
-    gem 'jekyll-imagemagick'
+    gem 'jekyll-imagemagick', git: 'https://github.com/emmmile/jekyll-imagemagick'
     gem 'jekyll-link-attributes'
     gem 'jekyll-minifier'
     gem 'jekyll-paginate-v2'
