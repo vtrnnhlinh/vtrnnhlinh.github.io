@@ -15,7 +15,9 @@ It seems like I am lowkey addicted to roleplay with Gemini so I haven't been rea
 
 It's a messy story, a tragedy in its own way. It also shows another side of Tô Hoài. Tô Hoài writes about sex always poetic, metaphorial, and requires imagination. But sex in this book is just raw and miserable.
 
-It's a banned book of a sensitive subject in Vietnam. And the author was a part of that. The idea of the campaign was ideal, but the reality didn't work out like that.
+It's a banned book of a sensitive subject in Vietnam. And the author was a part of that. An ideal can be noble, but the people entrusted with carrying it out may not be.
+
+The ideal granted too much power for people with limitations in mindset, that they are drown in power while believing they are serving the ideal.
 
 I believe that campaign continued to haunt the author's mind many years later, that a perceptive person like him wanted to vent despite his position in the office.
 
