@@ -12,7 +12,7 @@ toc:
 related_publications: true
 ---
 
-Bro, hear me out. I feel like my [Graph-of-Models](https://vtrnnhlinh.github.io/blog/tag/gom/) dream is falling apart. There is a field called **LLM+KG** seems very close to my idea, I think it worth to see what is it.
+Bro, hear me out. I feel like my [Graph-of-Models](/blog/tag/gom/) dream is falling apart. There is a field called **LLM+KG** seems very close to my idea, I think it worth to see what is it.
 
 After a day, I figure out that I can deploy my idea extending from this one to maximize the efficient of input data and methods to do the logic.
 
@@ -33,7 +33,7 @@ According to the authors, there will be 3 types of framework developing in this 
 2. **LLM-augmented KGs**: using the power of LLM for various KG tasks
 3. **Synergized LLMs + KG**: bidirectional reasoning to enhance both
 
-After surfing for a while, with the main resource is [XiaoxinHe/Awesome-Graph-LLM](https://github.com/XiaoxinHe/Awesome-Graph-LLM), I use 3 more works to research, they are: {% cite cheng2024call %}, {% cite zhang2024extract %} and {% cite jiang2024kg %}. Beside {% cite du2024large %} I already talked about in [previous post](https://vtrnnhlinh.github.io/blog/2025/gom-literature-review-1/), we will create a table to compare the work:
+After surfing for a while, with the main resource is [XiaoxinHe/Awesome-Graph-LLM](https://github.com/XiaoxinHe/Awesome-Graph-LLM), I use 3 more works to research, they are: {% cite cheng2024call %}, {% cite zhang2024extract %} and {% cite jiang2024kg %}. Beside {% cite du2024large %} I already talked about in [previous post](/blog/2025/gom-literature-review-1/), we will create a table to compare the work:
 
 Table: Comparison between 4 chosen works.
 
