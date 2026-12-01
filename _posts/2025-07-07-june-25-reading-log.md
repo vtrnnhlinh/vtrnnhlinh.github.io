@@ -11,7 +11,7 @@ toc:
 
 It was a hard time for myself, after going to work I barely have energy to read. So I am grateful that I finished "White Nights" by Fyodor Dostoevsky. 
 
-But don't worry, I will have a lot of things to continue this series as I have my [Kobo](https://vtrnnhlinh.github.io/blog/2025/my-first-ereader/).
+But don't worry, I will have a lot of things to continue this series as I have my [Kobo](/blog/2025/my-first-ereader/).
 
 (I said like I have readers, lol)
 
