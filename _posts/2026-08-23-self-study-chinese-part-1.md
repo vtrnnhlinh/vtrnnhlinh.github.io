@@ -11,7 +11,7 @@ toc:
   sidebar: right
 ---
 
-> Find the first part here: [Linh self studies Chinese again - preparation, trial and error](https://vtrnnhlinh.github.io/blog/2026/self-study-chinese-part-0/)
+> Find the first part here: [Linh self studies Chinese again - preparation, trial and error](/blog/2026/self-study-chinese-part-0/)
 
 Okay, so today I reached 30th streak on SuperChinese, I think it's a good milestone to have a reflection. There are a lot of things get out of the plan, and let's dig in.
 
