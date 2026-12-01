@@ -24,6 +24,9 @@
       <p class="project-card__description">{{ project.description }}</p>
 
       <div class="project-card__footer">
+        {% if project.date %}
+          <time class="project-card__date" datetime="{{ project.date | date: '%Y-%m-%d' }}">{{ project.date | date: "%Y" }}</time>
+        {% endif %}
         <div class="project-card__links">
           {% if project.github %}
             <a class="project-card__repo" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.title }} source on GitHub">
@@ -38,12 +41,7 @@
             {% endif %}
           {% endif %}
         </div>
-        <div class="project-card__footer-meta">
-          {% if project.date %}
-            <time class="project-card__date" datetime="{{ project.date | date: '%Y-%m-%d' }}">{{ project.date | date: "%Y" }}</time>
-          {% endif %}
-          <span class="project-card__open" aria-hidden="true">cd {{ project.title | slugify }}</span>
-        </div>
+        <span class="project-card__open" aria-hidden="true">cd {{ project.title | slugify }}</span>
       </div>
     </div>
   </article>
