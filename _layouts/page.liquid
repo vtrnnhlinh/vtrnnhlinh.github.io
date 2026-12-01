@@ -14,9 +14,8 @@ layout: default
     <p class="post-description">{{ page.description }}</p>
 
     {% if page.path contains '_projects/' and page.date %}
-      <p class="project-page-date">
-        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <p class="post-meta">
+        Created on <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
       </p>
     {% endif %}
   </header>
