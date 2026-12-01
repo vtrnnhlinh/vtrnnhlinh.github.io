@@ -224,16 +224,9 @@
       .fa-star { color: #d79921; }
     }
 
-    &__footer-meta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
     &__open {
       flex: 0 0 auto;
+      margin-left: auto;
       color: var(--global-text-color-light);
       opacity: 0.62;
       transform: translateX(-3px);
@@ -590,7 +583,7 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  margin: 0;
+  margin-right: auto;
   padding: 0.12rem 0.42rem;
   color: var(--global-hover-color);
   background: var(--global-code-bg-color);
