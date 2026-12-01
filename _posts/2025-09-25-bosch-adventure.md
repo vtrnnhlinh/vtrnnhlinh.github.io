@@ -46,7 +46,7 @@ After the time reading C, I feel like my love for C++ shift to C :sparkles:. I u
 
 ### GraphRAG and AI Team
 
-I did a lot of trivia tasks, but maybe my most proud work evolve around something called [GraphRAG](https://vtrnnhlinh.github.io/projects/graphrag-mini-pipeline/).
+I did a lot of trivia tasks, but maybe my most proud work evolve around something called [GraphRAG](/projects/graphrag-mini-pipeline/).
 
 I think I am proud of it. For about 6-month internship, I spent more than 3 months for this thing. I completed the full pipeline and I rate its completion about 90%.
 
