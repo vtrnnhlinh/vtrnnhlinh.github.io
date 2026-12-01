@@ -575,3 +575,32 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
     }
   }
 }
+
+
+// Project chronology: compact year on cards, full date on project pages.
+.projects .project-card__date {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0 0 0.55rem;
+  padding: 0.16rem 0.48rem;
+  color: var(--global-hover-color);
+  background: var(--global-code-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 3px;
+  font-family: var(--global-mono-font, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.project-page-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: -0.35rem 0 1.5rem;
+  color: var(--global-text-color-light);
+  font-family: var(--global-mono-font, monospace);
+  font-size: 0.82rem;
+
+  i { color: var(--global-theme-color); }
+}
