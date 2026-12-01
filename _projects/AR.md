@@ -2,6 +2,7 @@
 layout: page
 title: AR - Augmented Reality for Photocards
 description: a support project for NSND Tu Long at ATVNCG Concert Day3, 4 with Augmented Reality webpage
+date: # YYYY-MM-DD; project start date
 importance: 1
 category: engineer
 toc:
