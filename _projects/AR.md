@@ -2,7 +2,7 @@
 layout: page
 title: AR - Augmented Reality for Photocards
 description: a support project for NSND Tu Long at ATVNCG Concert Day3, 4 with Augmented Reality webpage
-date: 2024-03-10
+date: 2025-03-10
 importance: 1
 category: engineer
 toc:
