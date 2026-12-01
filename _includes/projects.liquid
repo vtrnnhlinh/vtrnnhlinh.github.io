@@ -15,6 +15,10 @@
         <span class="project-card__user">vtrnnhlinh@home</span>:<span class="project-card__directory">~/projects</span>$ cat README.md
       </p>
 
+      {% if project.date %}
+        <time class="project-card__date" datetime="{{ project.date | date: '%Y-%m-%d' }}">{{ project.date | date: "%Y" }}</time>
+      {% endif %}
+
       <h3 class="project-card__title">
         <a class="project-card__title-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
           {{ project.title }}
