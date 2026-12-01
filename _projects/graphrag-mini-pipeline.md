@@ -19,9 +19,9 @@ This is my solo project during my internship at BGSV. Happy to share trivia thin
 
 This is a part of a AI development in my almost former company. Our AI focuses on assisting Testing in AUTOSAR system. I am assigned to tackle the question: **How the LLM can understand the relationships of components in AUTOSAR?**
 
-To me, relationships = graph. That is the main driver leads me to GraphRAG {% cite edge2024local %}. But because of my weird approach (read [this blog post](https://vtrnnhlinh.github.io/blog/2025/graphrag-theory-and-practice/) to find out more), maybe my GraphRAG isn't the same with Microsoft's GraphRAG.
+To me, relationships = graph. That is the main driver leads me to GraphRAG {% cite edge2024local %}. But because of my weird approach (read [this blog post](/blog/2025/graphrag-theory-and-practice/) to find out more), maybe my GraphRAG isn't the same with Microsoft's GraphRAG.
 
-So, when using GraphRAG, my main target is reducing *Exposure Bias* (read [this blog post](https://vtrnnhlinh.github.io/blog/2025/nlg-hallucination/) for more details). It's like providing cheat sheet for the model.
+So, when using GraphRAG, my main target is reducing *Exposure Bias* (read [this blog post](/blog/2025/nlg-hallucination/) for more details). It's like providing cheat sheet for the model.
 
 ## Conceptual Overview
 
