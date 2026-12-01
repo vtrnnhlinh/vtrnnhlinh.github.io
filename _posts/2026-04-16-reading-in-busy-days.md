@@ -26,7 +26,7 @@ My physical books are too heavy for me to lie on bed and read, you know, dont ex
 
 ### Setup
 
-My first ereader is a [Kobo Clara Colour](https://vtrnnhlinh.github.io/blog/2025/my-first-ereader/) I bought second hand. I talked about how I setup the device, but I think an update for the whole flow of my reading is an nice addition to my blog.
+My first ereader is a [Kobo Clara Colour](/blog/2025/my-first-ereader/) I bought second hand. I talked about how I setup the device, but I think an update for the whole flow of my reading is an nice addition to my blog.
 
 First, now I use KOReader instead of vanilla reader. The key feature that made me stick with KOReader is their reading statistics - Calendar.
 
