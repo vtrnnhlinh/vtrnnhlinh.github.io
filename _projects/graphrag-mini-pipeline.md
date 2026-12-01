@@ -2,6 +2,7 @@
 layout: page
 title: graphrag-mini-pipeline
 description: an implementation of GraphRAG in AUTOSAR architecture, applied in real project prototype
+date: # YYYY-MM-DD; project start date
 importance: 1
 category: researcher
 toc:
