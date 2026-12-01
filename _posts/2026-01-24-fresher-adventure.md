@@ -37,7 +37,7 @@ If I can have another chance, I will:
 
 ### About Finding Job
 
-I have to say that I was quite overconfident after [my intership at Bosch](https://vtrnnhlinh.github.io/blog/2025/bosch-adventure/) but everything is harder than I thought. I was really desparate if you wonder.
+I have to say that I was quite overconfident after [my intership at Bosch](/blog/2025/bosch-adventure/) but everything is harder than I thought. I was really desparate if you wonder.
 
 With the recommend letter I got at Bosch and the exciting working with KG, I almost believe the job finding would be easy, but the reality slapped my face.
 
