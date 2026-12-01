@@ -14,7 +14,7 @@ related_publications: true
 
 In this second part, we will focus mainly on GaCLLM {% cite du2024large %} and my new take on the system I imagined after digging deeper the work.
 
-Read the previous part here: [Graph-of-Models - The First Literature Review](https://vtrnnhlinh.github.io/blog/2025/gom-literature-review-0/). 
+Read the previous part here: [Graph-of-Models - The First Literature Review](/blog/2025/gom-literature-review-0/). 
 
 ---
 
