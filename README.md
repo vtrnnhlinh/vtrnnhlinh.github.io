@@ -21,3 +21,20 @@ Wrap: `The number of the footnote will be automatically generated.<d-footnote>Th
 - Use shared publications, add `yaml` format: `related_publications: true` 
 - Use separated bib files: `bibliography: 2018-12-22-distill.bib`
 - Use when want to cite: `<d-cite key="gregor2015draw"></d-cite>`
+
+## New post template
+
+```yaml
+---
+layout: post
+title: 
+date: 2026-05-04 17:30:00 +0700
+description: 
+tags: vietnamese hobbies gaming
+categories: Stories-of-Culture
+giscus_comments: true
+related_posts: true
+toc:
+  sidebar: right
+---
+```
