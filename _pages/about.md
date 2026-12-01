@@ -54,5 +54,5 @@ Your *Homo Sapien*,
 
 Linh.
 
-P.S. If you're overwhelmed by the organized chaos of this place, here are a few good places to start: [my research on shaping a Graph-of-Models](https://vtrnnhlinh.github.io/blog/tag/ml/), [my reading log](https://vtrnnhlinh.github.io/blog/tag/books/), or [projects I've worked on](https://vtrnnhlinh.github.io/projects/).
+P.S. If you're overwhelmed by the organized chaos of this place, here are a few good places to start: [my research on shaping a Graph-of-Models](/blog/tag/ml/), [my reading log](/blog/tag/books/), or [projects I've worked on](/projects/).
 
