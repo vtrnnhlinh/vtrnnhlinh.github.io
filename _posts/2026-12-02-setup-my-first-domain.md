@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Overcame my fear towards web development, I finally have a domain
-date: 2026-05-04 17:30:00 +0700
+date: 2026-12-02 11:30:00 +0700
 description: 
 tags: english hobbies cse
 categories: Linh-the-Engineer
@@ -44,4 +44,15 @@ I add total 5 DNS records:
 
 I can manage how AI Agents interactive with my site, I think this is a point make Cloudflare worth using than NameCheap
 
-## 4.
+## 4. Setup on GitHub
+
+Because we deploy by GitHub Actions, so we don't need CNAME file in the repo. Repo > Settings > Code, planning, and automation > Pages > Custom domain 
+
+Also tick the enforce HTTPS!
+
+You also should verify the domain, Profile Settings > Code, planning, and automation > Pages > Add a domain and follow the tutorial to verify your ownership to that domain.
+
+---
+
+So that's all, kinda simple and it is working now as you can see my blog domain ^^
+
