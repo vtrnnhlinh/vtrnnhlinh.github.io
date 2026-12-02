@@ -11,7 +11,7 @@ toc:
   sidebar: right
 ---
 
-All because of my bòi-san, I had an urge to buy a domain for myself at about 7am... So tada, now this blog has domain `vtrnnhlinh.me`, so cool eh? It costed me 2.5$, hehe. The price after the discount isn't that horrible to me :) hopefully I can manage that less than 20$ in next years... Okay, so in this post I will write a short experience how to configure my Github Pages with the domain I purchased on NameCheap. I don't dare to call it is a tutorial, as you can find all informations in GitHub documentations.
+All because of my bòi-san, I had an urge to buy a domain for myself at about 7am... So tada, now this blog has domain `vtrnnhlinh.me`, so cool eh? It costed me 2.5 dollars, hehe. The price after the discount isn't that horrible to me, hopefully I can manage that less than 20$ in next years... Okay, so in this post I will write a short experience how to configure my Github Pages with the domain I purchased on NameCheap. I don't dare to call it is a tutorial, as you can find all informations in GitHub documentations.
 
 Not to waste your time, here is the official documentation so you can take it, below is my personal view: [About custom domains and GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages).
 
