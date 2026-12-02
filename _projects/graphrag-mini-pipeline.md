@@ -126,6 +126,8 @@ I can't share results cause I sense it violates the policy of my company. But I 
 
 That means it works, but how much effective in numbers, it's pure out of my scope to measure.
 
+{% include figure.liquid loading="eager" path="assets/img/bosch_certificate.jpg" class="img-fluid rounded z-depth-1" %}
+
 ## Future Ideas
 
 In my work, I sense some limitations and space for development.
