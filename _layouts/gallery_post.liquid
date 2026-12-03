@@ -1,0 +1,24 @@
+---
+layout: post
+---
+
+{{ content }}
+
+{% if page.images and page.images.size > 0 %}
+  <section class="gallery__photos" aria-label="Photos in this album">
+    {% for photo in page.images %}
+      {% if photo.path %}
+        <figure>
+          <img
+            src="{{ photo.path | relative_url }}"
+            alt="{{ photo.caption | default: page.title | escape }}"
+            loading="lazy"
+          >
+          {% if photo.caption %}
+            <figcaption>{{ photo.caption | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endif %}
