@@ -687,6 +687,10 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
     }
   }
 
+  &__album--landscape {
+    grid-column: span 2;
+  }
+
   &__cover {
     position: relative;
     z-index: 2;
