@@ -62,8 +62,10 @@ nav_order: 3
       let columns = [];
 
       const getColumnCount = (width) => {
-        const minColumnWidth = window.matchMedia("(max-width: 575.98px)").matches ? 140 : 220;
-        return Math.max(1, Math.min(3, Math.floor((width + 6) / (minColumnWidth + 6))));
+        const isMobile = window.matchMedia("(max-width: 575.98px)").matches;
+        const minColumnWidth = isMobile ? 140 : 220;
+        const maxColumns = isMobile ? 2 : 3;
+        return Math.max(1, Math.min(maxColumns, Math.floor((width + 6) / (minColumnWidth + 6))));
       };
 
       const renderMasonry = () => {
