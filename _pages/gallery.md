@@ -107,7 +107,7 @@ nav_order: 3
           const naturalHeight = rowHeight(row, availableWidth);
           const height = isLastRow
             ? Math.min(targetRowHeight, naturalHeight)
-            : Math.min(300, Math.max(160, naturalHeight));
+            : Math.min(300, naturalHeight);
 
           const rowElement = document.createElement("div");
           rowElement.className = "gallery__row";
