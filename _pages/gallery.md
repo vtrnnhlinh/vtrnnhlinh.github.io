@@ -13,6 +13,9 @@ nav_order: 4
   {% if gallery_years.size > 0 %}
     {% for year_group in gallery_years %}
       <section class="gallery__year-group" aria-label="{{ year_group.name }}">
+        <div class="gallery__year-divider">
+          <span>{{ year_group.name }}</span>
+        </div>
         <div class="gallery__grid">
           {% assign albums = year_group.items | sort: "date" | reverse %}
           {% for album in albums %}
@@ -33,9 +36,6 @@ nav_order: 4
                   alt="{{ album.title | escape }}"
                   loading="lazy"
                 >
-                <time class="gallery__year-tag" datetime="{{ album.date | date: '%Y-%m-%d' }}">
-                  {{ album.date | date: '%Y' }}
-                </time>
               </a>
             {% endif %}
           {% endfor %}
