@@ -1,6 +1,6 @@
 ---
 layout: page
-title: pic.jpg
+title: Gallery
 permalink: /gallery/
 description: A collection of photographs and little moments.
 nav: true
@@ -59,42 +59,42 @@ nav_order: 3
       });
 
       let lastWidth = 0;
-      let columns = [];
+      let resizeObserver;
 
-      const getColumnCount = (width) => {
-        const isMobile = window.matchMedia("(max-width: 575.98px)").matches;
-        const minColumnWidth = isMobile ? 140 : 220;
-        const maxColumns = isMobile ? 2 : 3;
-        return Math.max(1, Math.min(maxColumns, Math.floor((width + 6) / (minColumnWidth + 6))));
-      };
+      const isMobile = () => window.matchMedia("(max-width: 575.98px)").matches;
 
       const renderMasonry = () => {
-        if (images.some((image) => !image || !image.complete || !image.naturalWidth || !image.naturalHeight)) return;
-
         const width = grid.clientWidth;
         if (!width) return;
 
-        const columnCount = getColumnCount(width);
-        const gap = window.matchMedia("(max-width: 575.98px)").matches ? 4 : 6;
+        const mobile = isMobile();
+        const gap = mobile ? 4 : 6;
+        const minColumnWidth = mobile ? 140 : 220;
+        const maxColumns = mobile ? 2 : 3;
+        const columnCount = Math.max(
+          1,
+          Math.min(maxColumns, Math.floor((width + gap) / (minColumnWidth + gap)))
+        );
         const columnWidth = (width - gap * (columnCount - 1)) / columnCount;
 
         const fragment = document.createDocumentFragment();
-        columns = Array.from({ length: columnCount }, () => {
-          const column = document.createElement("div");
-          column.className = "gallery__column";
-          fragment.appendChild(column);
-          return { element: column, height: 0 };
+        const columns = Array.from({ length: columnCount }, () => {
+          const element = document.createElement("div");
+          element.className = "gallery__column";
+          fragment.appendChild(element);
+          return { element, height: 0 };
         });
 
-        // Greedy shortest-column placement: put the next photo where it
-        // produces the smallest total column height.
         albums.forEach((album, index) => {
           const image = images[index];
+          const ratio = image && image.naturalWidth && image.naturalHeight
+            ? image.naturalHeight / image.naturalWidth
+            : 1;
+          const estimatedHeight = columnWidth * ratio + gap;
           const shortest = columns.reduce((best, column) =>
             column.height < best.height ? column : best
           );
-          const ratio = image.naturalHeight / image.naturalWidth;
-          const estimatedHeight = columnWidth * ratio + 6;
+
           shortest.element.appendChild(album);
           shortest.height += estimatedHeight;
         });
@@ -104,18 +104,22 @@ nav_order: 3
       };
 
       images.forEach((image) => {
-        if (image && !image.complete) image.addEventListener("load", renderMasonry, { once: true });
-        if (image) image.addEventListener("error", renderMasonry, { once: true });
+        if (!image) return;
+        image.addEventListener("load", renderMasonry);
+        image.addEventListener("error", renderMasonry);
       });
 
+      // Render immediately with a square fallback ratio; refine each tile as
+      // its real image dimensions become available. One failed image won't
+      // prevent the rest of the gallery or page footer from laying out.
       renderMasonry();
 
       if ("ResizeObserver" in window) {
-        const observer = new ResizeObserver((entries) => {
+        resizeObserver = new ResizeObserver((entries) => {
           const width = entries[0].contentRect.width;
           if (Math.abs(width - lastWidth) > 1) renderMasonry();
         });
-        observer.observe(grid);
+        resizeObserver.observe(grid);
       } else {
         window.addEventListener("resize", renderMasonry);
       }
