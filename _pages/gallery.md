@@ -47,3 +47,76 @@ nav_order: 3
   {% endif %}
 </div>
 
+<script>
+  (() => {
+    document.querySelectorAll(".gallery__grid").forEach((grid) => {
+      const albums = Array.from(grid.querySelectorAll(".gallery__album"));
+      if (!albums.length) return;
+
+      const images = albums.map((album) => album.querySelector(".gallery__cover"));
+      images.forEach((image) => {
+        if (image) image.loading = "eager";
+      });
+
+      let lastWidth = 0;
+      let columns = [];
+
+      const getColumnCount = (width) => {
+        const minColumnWidth = window.matchMedia("(max-width: 575.98px)").matches ? 140 : 220;
+        return Math.max(1, Math.min(3, Math.floor((width + 6) / (minColumnWidth + 6))));
+      };
+
+      const renderMasonry = () => {
+        if (images.some((image) => !image || !image.complete || !image.naturalWidth || !image.naturalHeight)) return;
+
+        const width = grid.clientWidth;
+        if (!width) return;
+
+        const columnCount = getColumnCount(width);
+        const gap = window.matchMedia("(max-width: 575.98px)").matches ? 4 : 6;
+        const columnWidth = (width - gap * (columnCount - 1)) / columnCount;
+
+        const fragment = document.createDocumentFragment();
+        columns = Array.from({ length: columnCount }, () => {
+          const column = document.createElement("div");
+          column.className = "gallery__column";
+          fragment.appendChild(column);
+          return { element: column, height: 0 };
+        });
+
+        // Greedy shortest-column placement: put the next photo where it
+        // produces the smallest total column height.
+        albums.forEach((album, index) => {
+          const image = images[index];
+          const shortest = columns.reduce((best, column) =>
+            column.height < best.height ? column : best
+          );
+          const ratio = image.naturalHeight / image.naturalWidth;
+          const estimatedHeight = columnWidth * ratio + 6;
+          shortest.element.appendChild(album);
+          shortest.height += estimatedHeight;
+        });
+
+        grid.replaceChildren(fragment);
+        lastWidth = width;
+      };
+
+      images.forEach((image) => {
+        if (image && !image.complete) image.addEventListener("load", renderMasonry, { once: true });
+        if (image) image.addEventListener("error", renderMasonry, { once: true });
+      });
+
+      renderMasonry();
+
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver((entries) => {
+          const width = entries[0].contentRect.width;
+          if (Math.abs(width - lastWidth) > 1) renderMasonry();
+        });
+        observer.observe(grid);
+      } else {
+        window.addEventListener("resize", renderMasonry);
+      }
+    });
+  })();
+</script>
