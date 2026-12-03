@@ -12,40 +12,37 @@ nav_order: 4
 
   {% if gallery_years.size > 0 %}
     {% for year_group in gallery_years %}
-      <h2 class="gallery__year">{{ year_group.name }}</h2>
-      <div class="gallery__grid">
-        {% assign albums = year_group.items | sort: "date" | reverse %}
-        {% for album in albums %}
-          {% assign cover_image = album.cover %}
-          {% if cover_image == blank and album.images.size > 0 %}
-            {% assign first_image = album.images | first %}
-            {% assign cover_image = first_image.path %}
-          {% endif %}
-          <a class="gallery__album" href="{{ album.url | relative_url }}" aria-label="Open album: {{ album.title | escape }}">
-            <div class="gallery__stack">
-              {% if cover_image != blank %}
+      <section class="gallery__year-group" aria-label="{{ year_group.name }}">
+        <div class="gallery__grid">
+          {% assign albums = year_group.items | sort: "date" | reverse %}
+          {% for album in albums %}
+            {% assign cover_image = album.cover %}
+            {% if cover_image == blank and album.images.size > 0 %}
+              {% assign first_image = album.images | first %}
+              {% assign cover_image = first_image.path %}
+            {% endif %}
+            {% if cover_image != blank %}
+              <a
+                class="gallery__album"
+                href="{{ album.url | relative_url }}"
+                aria-label="Open {{ album.title | escape }}"
+              >
                 <img
                   class="gallery__cover"
                   src="{{ cover_image | relative_url }}"
                   alt="{{ album.title | escape }}"
                   loading="lazy"
                 >
-              {% else %}
-                <div class="gallery__cover" role="img" aria-label="No cover image available"></div>
-              {% endif %}
-            </div>
-            <div class="gallery__meta">
-              <h3 class="gallery__title">{{ album.title }}</h3>
-              <span class="gallery__count">{{ album.images.size }} photos</span>
-            </div>
-            {% if album.description %}
-              <p class="gallery__description">{{ album.description }}</p>
+                <time class="gallery__year-tag" datetime="{{ album.date | date: '%Y-%m-%d' }}">
+                  {{ album.date | date: '%Y' }}
+                </time>
+              </a>
             {% endif %}
-          </a>
-        {% endfor %}
-      </div>
+          {% endfor %}
+        </div>
+      </section>
     {% endfor %}
   {% else %}
-    <p>No albums yet. Check back soon.</p>
+    <p>No photographs yet.</p>
   {% endif %}
 </div>
