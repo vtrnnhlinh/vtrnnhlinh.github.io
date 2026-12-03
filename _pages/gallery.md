@@ -4,7 +4,7 @@ title: pic.jpg
 permalink: /gallery/
 description: A collection of photographs and little moments.
 nav: true
-nav_order: 4
+nav_order: 3
 ---
 
 <div class="gallery">
