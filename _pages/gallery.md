@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Gallery
+title: photos.jpg
 permalink: /gallery/
 description: A collection of photographs and little moments.
 nav: true
