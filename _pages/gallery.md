@@ -26,9 +26,9 @@ nav_order: 4
             {% endif %}
             {% if cover_image != blank %}
               <a
-                class="gallery__album"
+                class="gallery__album{% if album.images.size > 1 %} gallery__album--stacked{% endif %}"
                 href="{{ album.url | relative_url }}"
-                aria-label="Open {{ album.title | escape }}"
+                aria-label="Open {{ album.title | escape }}{% if album.images.size > 1 %}, {{ album.images.size }} photos{% endif %}"
               >
                 <img
                   class="gallery__cover"
