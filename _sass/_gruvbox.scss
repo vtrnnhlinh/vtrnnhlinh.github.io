@@ -621,18 +621,22 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
   }
 
   &__grid {
-    columns: 3 220px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 8px;
+    grid-auto-flow: dense;
     column-gap: 6px;
+    row-gap: 6px;
     padding: 0;
   }
 
   &__album {
     position: relative;
     display: block;
+    grid-column: span 1;
     width: 100%;
-    margin: 0 0 10px;
+    min-width: 0;
     overflow: visible;
-    break-inside: avoid;
     color: var(--global-text-color);
     border: 0;
     line-height: 0;
@@ -729,12 +733,13 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
 
 @media (max-width: 575.98px) {
   .gallery__grid {
-    columns: 2 140px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 4px;
+    row-gap: 4px;
   }
 
-  .gallery__album {
-    margin-bottom: 8px;
+  .gallery__album--landscape {
+    grid-column: span 2;
   }
 
   .gallery__photos {
