@@ -50,40 +50,94 @@ nav_order: 3
 <script>
   (() => {
     const galleries = document.querySelectorAll(".gallery__grid");
+    const targetRowHeight = 230;
+    const rowGap = 6;
 
-    galleries.forEach((grid) => {
-      const tiles = grid.querySelectorAll(".gallery__album");
+    galleries.forEach((gallery) => {
+      const tiles = Array.from(gallery.querySelectorAll(".gallery__album"));
+      if (!tiles.length) return;
 
-      const layoutTiles = () => {
-        tiles.forEach((tile) => {
-          const image = tile.querySelector(".gallery__cover");
-          if (!image || !image.naturalWidth || !image.naturalHeight) return;
+      const images = tiles.map((tile) => tile.querySelector(".gallery__cover"));
+      images.forEach((image) => {
+        if (image) image.loading = "eager";
+      });
 
-          const isLandscape = image.naturalWidth > image.naturalHeight;
-          tile.classList.toggle("gallery__album--landscape", isLandscape);
+      let resizeObserver;
 
-          const rowHeight = 8;
-          const rowGap = parseFloat(getComputedStyle(grid).rowGap) || 6;
-          const imageHeight = image.getBoundingClientRect().height;
-          const rowSpan = Math.ceil((imageHeight + rowGap) / (rowHeight + rowGap));
+      const renderRows = () => {
+        if (images.some((image) => !image || !image.complete || !image.naturalWidth || !image.naturalHeight)) return;
 
-          tile.style.gridRowEnd = `span ${rowSpan}`;
+        const availableWidth = gallery.clientWidth;
+        if (!availableWidth) return;
+
+        const items = tiles.map((tile, index) => ({
+          tile,
+          ratio: images[index].naturalWidth / images[index].naturalHeight
+        }));
+
+        const rows = [];
+        let currentRow = [];
+
+        const rowHeight = (row, width) => {
+          const gaps = rowGap * Math.max(0, row.length - 1);
+          const ratioSum = row.reduce((sum, item) => sum + item.ratio, 0);
+          return (width - gaps) / ratioSum;
+        };
+
+        items.forEach((item) => {
+          if (currentRow.length) {
+            const currentHeight = rowHeight(currentRow, availableWidth);
+            const candidateHeight = rowHeight([...currentRow, item], availableWidth);
+
+            if (Math.abs(currentHeight - targetRowHeight) <= Math.abs(candidateHeight - targetRowHeight)) {
+              rows.push(currentRow);
+              currentRow = [];
+            }
+          }
+
+          currentRow.push(item);
         });
+
+        if (currentRow.length) rows.push(currentRow);
+
+        const fragment = document.createDocumentFragment();
+
+        rows.forEach((row, index) => {
+          const isLastRow = index === rows.length - 1;
+          const naturalHeight = rowHeight(row, availableWidth);
+          const height = isLastRow
+            ? Math.min(targetRowHeight, naturalHeight)
+            : Math.min(300, Math.max(160, naturalHeight));
+
+          const rowElement = document.createElement("div");
+          rowElement.className = "gallery__row";
+          rowElement.style.height = `${height}px`;
+
+          row.forEach((item) => {
+            item.tile.style.width = `${height * item.ratio}px`;
+            item.tile.style.height = `${height}px`;
+            rowElement.appendChild(item.tile);
+          });
+
+          fragment.appendChild(rowElement);
+        });
+
+        gallery.replaceChildren(fragment);
       };
 
-      tiles.forEach((tile) => {
-        const image = tile.querySelector(".gallery__cover");
-        if (!image) return;
-        image.addEventListener("load", layoutTiles);
+      images.forEach((image) => {
+        if (image && !image.complete) image.addEventListener("load", renderRows, { once: true });
+        if (image) image.addEventListener("error", renderRows, { once: true });
       });
 
       if ("ResizeObserver" in window) {
-        new ResizeObserver(layoutTiles).observe(grid);
+        resizeObserver = new ResizeObserver(renderRows);
+        resizeObserver.observe(gallery);
       } else {
-        window.addEventListener("resize", layoutTiles);
+        window.addEventListener("resize", renderRows);
       }
 
-      layoutTiles();
+      renderRows();
     });
   })();
 </script>
