@@ -595,3 +595,200 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
   line-height: 1.5;
 }
 
+
+
+// ----------------------------------------------------------------------------
+// Gallery: archival photo stacks, with theme-aware surfaces and accessible motion.
+// ----------------------------------------------------------------------------
+
+.gallery {
+  &__year {
+    margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    font-family: var(--global-mono-font, monospace);
+    font-size: 1.35rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 2.6rem 2rem;
+    padding: 0.5rem 0 1.5rem;
+  }
+
+  &__album {
+    min-width: 0;
+    color: var(--global-text-color);
+    text-decoration: none;
+    border: 0;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-text-color);
+      border: 0;
+
+      .gallery__stack {
+        transform: translateY(-5px);
+      }
+
+      .gallery__stack::before {
+        transform: translate(-10px, 1px) rotate(-8deg);
+      }
+
+      .gallery__stack::after {
+        transform: translate(10px, -1px) rotate(8deg);
+      }
+
+      .gallery__cover {
+        transform: rotate(0deg) scale(1.025);
+      }
+
+      .gallery__title {
+        color: var(--global-theme-color);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 8px;
+      border-radius: 4px;
+    }
+  }
+
+  &__stack {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 250px);
+    aspect-ratio: 4 / 3;
+    margin: 0 auto 1.2rem;
+    transition: transform 250ms ease;
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: -1;
+      inset: 5px 7px 2px;
+      content: "";
+      border: 4px solid var(--global-card-bg-color);
+      border-radius: 3px;
+      background: var(--global-code-bg-color);
+      box-shadow: 0 5px 14px rgba(29, 32, 33, 0.15);
+      transition: transform 250ms ease;
+    }
+
+    &::before {
+      transform: rotate(-6deg) translate(-3px, 1px);
+    }
+
+    &::after {
+      transform: rotate(5deg) translate(3px, -1px);
+    }
+  }
+
+  &__cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 4px solid var(--global-card-bg-color);
+    border-radius: 3px;
+    background: var(--global-card-bg-color);
+    box-shadow: 0 7px 18px rgba(29, 32, 33, 0.2);
+    transform: rotate(-1deg);
+    transition: transform 250ms ease;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: min(100%, 250px);
+    margin: 0 auto;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--global-text-color);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color 180ms ease;
+  }
+
+  &__count {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.42rem;
+    color: var(--global-text-color-light);
+    background: var(--global-code-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    font-family: var(--global-mono-font, monospace);
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  &__description {
+    width: min(100%, 250px);
+    margin: 0.45rem auto 0;
+    color: var(--global-text-color-light);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  &__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    align-items: start;
+    gap: 1.25rem;
+    margin: 2rem 0;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      background: var(--global-card-bg-color);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      color: var(--global-text-color-light);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  .gallery__meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__stack,
+  .gallery__stack::before,
+  .gallery__stack::after,
+  .gallery__cover {
+    transition: none !important;
+  }
+
+  .gallery__album:hover .gallery__stack,
+  .gallery__album:focus-visible .gallery__stack {
+    transform: none;
+  }
+}

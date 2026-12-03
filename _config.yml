@@ -149,6 +149,9 @@ collections:
     defaults:
       layout: post
     output: true
+  gallery:
+    output: true
+    permalink: /gallery/:path/
   projects:
     output: true
 
@@ -216,6 +219,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: gallery
+    values:
+      layout: gallery_post
 
 sass:
   style: compressed
