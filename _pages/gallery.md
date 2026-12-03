@@ -46,3 +46,44 @@ nav_order: 3
     <p>No photographs yet.</p>
   {% endif %}
 </div>
+
+<script>
+  (() => {
+    const galleries = document.querySelectorAll(".gallery__grid");
+
+    galleries.forEach((grid) => {
+      const tiles = grid.querySelectorAll(".gallery__album");
+
+      const layoutTiles = () => {
+        tiles.forEach((tile) => {
+          const image = tile.querySelector(".gallery__cover");
+          if (!image || !image.naturalWidth || !image.naturalHeight) return;
+
+          const isLandscape = image.naturalWidth > image.naturalHeight;
+          tile.classList.toggle("gallery__album--landscape", isLandscape);
+
+          const rowHeight = 8;
+          const rowGap = parseFloat(getComputedStyle(grid).rowGap) || 6;
+          const imageHeight = image.getBoundingClientRect().height;
+          const rowSpan = Math.ceil((imageHeight + rowGap) / (rowHeight + rowGap));
+
+          tile.style.gridRowEnd = `span ${rowSpan}`;
+        });
+      };
+
+      tiles.forEach((tile) => {
+        const image = tile.querySelector(".gallery__cover");
+        if (!image) return;
+        image.addEventListener("load", layoutTiles);
+      });
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(layoutTiles).observe(grid);
+      } else {
+        window.addEventListener("resize", layoutTiles);
+      }
+
+      layoutTiles();
+    });
+  })();
+</script>
