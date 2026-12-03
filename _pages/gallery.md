@@ -51,7 +51,6 @@ nav_order: 3
   (() => {
     const galleries = document.querySelectorAll(".gallery__grid");
     const targetRowHeight = 230;
-    const rowGap = 6;
 
     galleries.forEach((gallery) => {
       const tiles = Array.from(gallery.querySelectorAll(".gallery__album"));
@@ -68,6 +67,7 @@ nav_order: 3
         if (images.some((image) => !image || !image.complete || !image.naturalWidth || !image.naturalHeight)) return;
 
         const availableWidth = gallery.clientWidth;
+        const rowGap = parseFloat(getComputedStyle(gallery).rowGap) || 6;
         if (!availableWidth) return;
 
         const items = tiles.map((tile, index) => ({
