@@ -598,21 +598,42 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
 
 
 // ----------------------------------------------------------------------------
-// Gallery: image-first portfolio grid with original cover proportions.
+// Gallery: compact, image-led masonry with year dividers.
 // ----------------------------------------------------------------------------
 
 .gallery {
+  &__year-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 0.85rem;
+    color: var(--global-text-color-light);
+    font-family: var(--global-mono-font, monospace);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+
+    &::after {
+      flex: 1;
+      height: 1px;
+      content: "";
+      background: var(--global-divider-color);
+    }
+
+    span {
+      flex: 0 0 auto;
+    }
+  }
+
   &__grid {
     columns: 3 220px;
-    column-gap: 1.25rem;
-    padding: 0.35rem 0 1.5rem;
+    column-gap: 6px;
+    padding: 0;
   }
 
   &__album {
-    position: relative;
     display: inline-block;
     width: 100%;
-    margin: 0 0 1.25rem;
+    margin: 0 0 6px;
     overflow: hidden;
     break-inside: avoid;
     color: var(--global-text-color);
@@ -624,20 +645,13 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
       border: 0;
 
       .gallery__cover {
-        opacity: 0.88;
-        transform: scale(1.015);
-      }
-
-      .gallery__year-tag {
-        color: var(--global-hover-text-color);
-        background: var(--global-hover-color);
-        border-color: var(--global-hover-color);
+        opacity: 0.9;
       }
     }
 
     &:focus-visible {
       outline: 2px solid var(--global-theme-color);
-      outline-offset: 4px;
+      outline-offset: 2px;
     }
   }
 
@@ -646,36 +660,17 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
     width: 100%;
     height: auto;
     border: 0;
-    border-radius: 2px;
+    border-radius: 0;
     background: var(--global-card-bg-color);
-    box-shadow: 0 3px 12px rgba(29, 32, 33, 0.14);
-    transition: opacity 180ms ease, transform 220ms ease;
-  }
-
-  // Match the compact year marker used in project-card footers.
-  &__year-tag {
-    position: absolute;
-    bottom: 0.65rem;
-    left: 0.65rem;
-    display: inline-flex;
-    align-items: center;
-    padding: 0.12rem 0.42rem;
-    color: var(--global-hover-color);
-    background: var(--global-code-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 3px;
-    font-family: var(--global-mono-font, monospace);
-    font-size: 0.68rem;
-    line-height: 1.5;
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    transition: opacity 180ms ease;
   }
 
   &__photos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     align-items: start;
-    gap: 1.25rem;
-    margin: 2rem 0;
+    gap: 6px;
+    margin: 1.5rem 0;
 
     figure {
       margin: 0;
@@ -685,7 +680,7 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 4px;
+      border-radius: 0;
       background: var(--global-card-bg-color);
     }
 
@@ -701,17 +696,20 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
 @media (max-width: 575.98px) {
   .gallery__grid {
     columns: 2 140px;
-    column-gap: 0.75rem;
+    column-gap: 4px;
   }
 
   .gallery__album {
-    margin-bottom: 0.75rem;
+    margin-bottom: 4px;
+  }
+
+  .gallery__photos {
+    gap: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery__cover,
-  .gallery__year-tag {
+  .gallery__cover {
     transition: none !important;
   }
 }
