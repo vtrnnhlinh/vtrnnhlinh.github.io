@@ -701,7 +701,7 @@ html[data-theme="dark"] .cv .card table.table.table-cv th {
     max-width: none;
     max-height: none;
     aspect-ratio: auto !important;
-    object-fit: fill;
+    object-fit: contain;
     border: 0;
     border-radius: 0;
     background: var(--global-card-bg-color);
