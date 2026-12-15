@@ -29,6 +29,7 @@ latest_posts:
   <li><strong>OS</strong> archlinux </li>
   <li><strong>E-reader</strong> Kobo Libra Colour, XTEINK X3 </li>
   <li><strong>DAP</strong> FiiO Snowsky Echo Mini </li>
+  <li><strong>Earphones</strong> Koss Porta Pro, SIMGOT EW300, FiiO Snowsky Wind</li>
   <li><strong>Camera</strong> Sony NEX-5N </li>
   <li><strong>Handheld</strong> Trimui Brick </li>
   <li><strong>Book</strong> The Tartar Steppe - Dino Buzzati </li>
